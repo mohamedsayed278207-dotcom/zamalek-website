@@ -1,0 +1,570 @@
+/* General */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f5f5f5;
+    color: #222;
+}
+
+
+/* Navbar */
+
+.navbar {
+    background: #b90000;
+    color: white;
+    padding: 18px 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.logo {
+    font-size: 25px;
+}
+
+.logo span {
+    color: #fff;
+}
+
+.navbar ul {
+    display: flex;
+    list-style: none;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.navbar ul li a {
+    color: white;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.navbar ul li a:hover {
+    color: #ffcc00;
+}
+
+
+/* Hero */
+
+.hero {
+    min-height: 600px;
+
+    background:
+        linear-gradient(rgba(0,0,0,0.55), rgba(0,0,0,0.7)),
+        url("images/hero.jpg");
+
+   background-image:
+    linear-gradient(rgba(0,0,0,0.35), rgba(0,0,0,0.65)),
+    url("./images/hero.jpg");
+
+background-size: cover;
+background-position: center;
+background-repeat: no-repeat;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    color: white;
+    padding: 30px;
+}
+
+.hero-content h1 {
+    font-size: 65px;
+    margin-bottom: 15px;
+}
+
+.hero-content h2 {
+    font-size: 35px;
+    color: #ffcc00;
+    margin-bottom: 20px;
+}
+
+.hero-content p {
+    font-size: 20px;
+    letter-spacing: 3px;
+    margin-bottom: 30px;
+}
+
+.main-btn {
+    display: inline-block;
+    background: #c90000;
+    color: white;
+    padding: 14px 30px;
+    border-radius: 5px;
+    text-decoration: none;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.main-btn:hover {
+    background: white;
+    color: #c90000;
+}
+
+
+/* General Sections */
+
+section {
+    padding: 85px 8%;
+    margin-bottom: 12px;
+}
+
+section h2 {
+    text-align: center;
+    color: #bd0000;
+    font-size: 32px;
+    margin-bottom: 18px;
+}
+
+.section-description {
+    text-align: center;
+    color: #666;
+    margin-bottom: 40px;
+    line-height: 1.6;
+}
+
+
+/* About */
+
+.about {
+    background:
+        linear-gradient(rgba(0,0,0,0.75), rgba(0,0,0,0.75)),
+        url("images/about.jpg");
+
+    background-size: cover;
+    background-position: center;
+    color: white;
+    text-align: center;
+}
+
+.about-content h2 {
+    color: white;
+}
+
+.about-content > p {
+    max-width: 800px;
+    margin: 25px auto;
+    line-height: 1.9;
+    font-size: 17px;
+}
+
+.stats {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    flex-wrap: wrap;
+    margin-top: 40px;
+}
+
+.stat-box {
+    background: rgba(190,0,0,0.85);
+    padding: 25px;
+    width: 200px;
+    border-radius: 10px;
+}
+
+.stat-box h3 {
+    margin-bottom: 12px;
+}
+
+.stat-box p {
+    color: white;
+}
+
+
+/* Cards Layout */
+
+.card-container {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 25px;
+}
+
+
+/* Image Cards */
+
+.image-card {
+    min-height: 320px;
+
+    background-size: cover;
+    background-position: center;
+
+    border-radius: 12px;
+    overflow: hidden;
+
+    display: flex;
+    align-items: end;
+
+    transition: 0.4s;
+
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+}
+
+.image-card:hover {
+    transform: translateY(-8px);
+}
+
+.card-overlay {
+    width: 100%;
+    padding: 25px;
+
+    color: white;
+
+    background: linear-gradient(
+        transparent,
+        rgba(0,0,0,0.95)
+    );
+}
+
+.card-overlay h3 {
+    color: white;
+    font-size: 22px;
+    margin-bottom: 12px;
+}
+
+.card-overlay p {
+    color: white;
+    line-height: 1.7;
+}
+
+
+/* History */
+
+.history {
+    background: white;
+}
+.history img {
+    width: 100%;
+    height: 250px;
+    object-fit: cover;
+    border-radius: 10px;
+}
+
+/* Legends */
+
+.legends {
+    background: #eeeeee;
+}
+
+
+/* Gallery */
+
+.gallery {
+    background: white;
+}
+
+.gallery-container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.gallery-container img {
+    width: 100%;
+    height: 250px;
+    object-fit: cover;
+    border-radius: 12px;
+    transition: 0.4s;
+}
+
+.gallery-container img:hover {
+    transform: scale(1.04);
+}
+
+
+/* Values */
+
+.values {
+    background: #eeeeee;
+}
+
+
+/* Matchday */
+
+.matchday {
+    background: white;
+}
+
+
+/* Rivalries */
+
+.rivalries {
+    background: #eeeeee;
+}
+
+
+/* Trophies */
+
+.trophies {
+    background: white;
+}
+
+.trophy-count {
+    color: #ffcc00 !important;
+    font-size: 25px;
+    font-weight: bold;
+    margin-top: 10px;
+}
+
+
+/* Moments */
+
+.moments {
+    background: #eeeeee;
+}
+
+.moment-date {
+    display: inline-block;
+    margin-top: 12px;
+    color: #ffcc00;
+    font-weight: bold;
+}
+
+
+/* Contact */
+
+.contact {
+    background:
+        linear-gradient(rgba(150,0,0,0.85), rgba(150,0,0,0.85)),
+        url("images/contact.jpg");
+
+    background-size: cover;
+    background-position: center;
+
+    color: white;
+    text-align: center;
+    padding: 90px 20px;
+}
+
+.contact h2 {
+    color: white;
+    font-size: 35px;
+}
+
+.contact p {
+    margin-top: 20px;
+    font-size: 18px;
+    letter-spacing: 2px;
+}
+
+
+/* Footer */
+
+footer {
+    background: #171717;
+    color: white;
+    text-align: center;
+    padding: 22px;
+}
+
+
+/* Back To Top */
+
+.back-to-top {
+    position: fixed;
+    bottom: 25px;
+    right: 25px;
+
+    background: #c90000;
+    color: white;
+
+    width: 45px;
+    height: 45px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    border-radius: 50%;
+    text-decoration: none;
+    font-size: 25px;
+
+    transition: 0.3s;
+}
+
+.back-to-top:hover {
+    background: #222;
+}
+
+
+/* Responsive Design */
+
+@media (max-width: 768px) {
+
+    .navbar {
+        justify-content: center;
+    }
+
+    .navbar ul {
+        justify-content: center;
+    }
+
+    .hero-content h1 {
+        font-size: 40px;
+    }
+
+    .hero-content h2 {
+        font-size: 25px;
+    }
+
+    .card-container {
+        grid-template-columns: 1fr;
+    }
+
+    .gallery-container {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    section {
+        padding: 55px 5%;
+    }
+
+}
+
+@media (max-width: 480px) {
+
+    .gallery-container {
+        grid-template-columns: 1fr;
+    }
+
+    .hero-content h1 {
+        font-size: 32px;
+    }
+
+}
+.hero {
+    margin-bottom: 12px;
+}
+
+.about {
+    margin-top: 12px;
+}
+.hero {
+    margin-bottom: 0;
+    border-bottom: 10px solid red;
+}
+
+.about {
+    margin-top: 0;
+}
+.hero {
+    margin-bottom: 0;
+    border-bottom: 10px solid red;
+}
+
+.about {
+    margin-top: 0;
+}
+.history {
+    border-bottom: 10px solid red;
+}
+
+.legends {
+    border-bottom: 10px solid red;
+}
+
+.gallery {
+    border-bottom: 10px solid red;
+}
+
+.values {
+    border-bottom: 10px solid red;
+}
+
+.matchday {
+    border-bottom: 10px solid red;
+}
+
+.rivalries {
+    border-bottom: 10px solid red;
+}
+
+.trophies {
+    border-bottom: 10px solid red;
+}
+
+.moments {
+    border-bottom: 10px solid red;
+}
+.contact {
+    border-bottom: 10px solid red;
+}
+section {
+    border-bottom-width: 8px;
+    border-bottom-style: solid;
+    border-bottom-color: #d40000;
+}
+.trophies img {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+    object-position: center;
+    display: block;
+}
+.el-ga3an {
+    background: #111;
+    padding: 60px 20px;
+    text-align: center;
+    border-bottom: 8px solid #d40000;
+}
+
+.el-ga3an h2 {
+    color: #ffcc00;
+    font-size: 40px;
+    margin-bottom: 30px;
+}
+
+.ga3an-card {
+    max-width: 850px;
+    margin: auto;
+    background: #222;
+    border: 3px solid #d40000;
+    border-radius: 15px;
+    overflow: hidden;
+}
+.ga3an-card img {
+    width: 100%;
+    height: 520px;
+    object-fit: cover;
+    display: block;
+}
+
+.ga3an-text {
+    padding: 25px;
+}
+
+.ga3an-text h2 {
+    color: white;
+    font-size: 30px;
+    margin: 15px 0;
+}
+
+.ga3an-text h3 {
+    color: #ffcc00;
+    font-size: 25px;
+}
+
+.ga3an-text p {
+    color: white;
+    font-size: 20px;
+}
+.ga3an-card img {
+    width: 100%;
+    height: 520px !important;
+    object-fit: cover;
+    display: block;
+}
