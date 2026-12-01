@@ -568,3 +568,46 @@ section {
     object-fit: cover;
     display: block;
 }
+/* Upcoming Matches */
+.upcoming-matches {
+    padding: 60px 20px;
+    text-align: center;
+    background: #111;
+    color: white;
+}
+
+.upcoming-matches h2 {
+    color: #d4af37;
+    font-size: 32px;
+    margin-bottom: 10px;
+}
+
+.upcoming-matches .section-description {
+    color: #ccc;
+    margin-bottom: 35px;
+}
+
+.matches-container {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 25px;
+}
+
+.match-card {
+    background: #222;
+    border: 1px solid #d4af37;
+    border-radius: 12px;
+    padding: 25px;
+    width: 280px;
+    color: white;
+}
+
+.match-card h3 {
+    color: #d4af37;
+    margin-bottom: 15px;
+}
+
+.match-card p {
+    margin: 10px 0;
+}
