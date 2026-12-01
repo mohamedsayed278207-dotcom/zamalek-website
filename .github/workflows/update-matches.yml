@@ -1,0 +1,100 @@
+name: Update Zamalek Matches
+
+on:
+  schedule:
+    - cron: "15 */12 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.x"
+
+      - name: Fetch Zamalek matches
+        env:
+          API_FOOTBALL_KEY: ${{ secrets.API_FOOTBALL_KEY }}
+        run: |
+          python - <<'PY'
+          import os
+          import json
+          import urllib.request
+          import urllib.parse
+          from datetime import datetime, timedelta
+          from zoneinfo import ZoneInfo
+
+          key = os.environ["API_FOOTBALL_KEY"]
+          headers = {"x-apisports-key": key}
+
+          today = datetime.now(ZoneInfo("Africa/Cairo")).date()
+          end_date = today + timedelta(days=45)
+
+          def api_request(endpoint, params):
+              url = "https://v3.football.api-sports.io/" + endpoint
+              url += "?" + urllib.parse.urlencode(params)
+
+              req = urllib.request.Request(url, headers=headers)
+
+              with urllib.request.urlopen(req) as response:
+                  data = json.loads(response.read())
+
+              if data.get("errors"):
+                  raise Exception(str(data["errors"]))
+
+              return data
+
+          teams = api_request("teams", {"search": "Zamalek"})
+
+          team = next(
+              (x for x in teams.get("response", [])
+               if "zamalek" in x["team"]["name"].lower()
+               and x["team"]["country"] == "Egypt"),
+              None
+          )
+
+          if not team:
+              raise Exception("Zamalek team not found")
+
+          team_id = team["team"]["id"]
+
+          matches = api_request("fixtures", {
+              "team": team_id,
+              "season": 2026,
+              "from": today.isoformat(),
+              "to": end_date.isoformat(),
+              "timezone": "Africa/Cairo"
+          })
+
+          result = {
+              "team": team["team"]["name"],
+              "updatedAt": datetime.now(ZoneInfo("Africa/Cairo")).isoformat(),
+              "matches": matches.get("response", [])
+          }
+
+          with open("matches.json", "w", encoding="utf-8") as file:
+              json.dump(result, file, ensure_ascii=False, indent=2)
+
+          print("Matches updated:", len(result["matches"]))
+          PY
+
+      - name: Save updated matches
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add matches.json
+          if git diff --cached --quiet; then
+            echo "No changes"
+          else
+            git commit -m "Update Zamalek matches"
+            git push
+          fi
