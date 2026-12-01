@@ -424,6 +424,31 @@
 
     <!-- Back To Top -->
     <a href="#top" class="back-to-top">↑</a>
+<script>
+fetch('matches.json')
+    .then(response => response.json())
+    .then(data => {
+        const container = document.getElementById('matches-container');
 
+        if (!data.matches || data.matches.length === 0) {
+            container.innerHTML = '<p>No upcoming matches.</p>';
+            return;
+        }
+
+        container.innerHTML = data.matches.map(match => `
+            <div class="match-card">
+                <h3>${match.competition}</h3>
+                <p>${match.home} vs ${match.away}</p>
+                <p>📅 ${match.date}</p>
+                <p>⏰ ${match.time}</p>
+            </div>
+        `).join('');
+    })
+    .catch(error => {
+        document.getElementById('matches-container').innerHTML =
+            '<p>Could not load matches.</p>';
+        console.error(error);
+    });
+</script>
 </body>
 </html>
