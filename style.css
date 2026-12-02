@@ -16,9 +16,6 @@ body {
     color: #222;
 }
 
-
-/* Navbar */
-
 .navbar {
     background: #b90000;
     color: white;
@@ -28,6 +25,7 @@ body {
     align-items: center;
     flex-wrap: wrap;
     gap: 15px;
+    border-bottom: 3px solid #D4AF37;
 }
 
 .logo {
@@ -846,7 +844,7 @@ section {
     }
 
 }
-```css
+
 /* =========================
    FIRST TEAM SQUAD
 ========================= */
@@ -1314,4 +1312,29 @@ padding-left: 12px;
         text-decoration: none;
         font-size: 18px;
     }
+}
+/* Zamalek Logo in Navbar */
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.logo img {
+    width: 45px;
+    height: 45px;
+    object-fit: contain;
+}/* Zamalek Logo in Navbar */
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.logo img {
+    width: 45px;
+    height: 45px;
+    object-fit: contain;
 }
