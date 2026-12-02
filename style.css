@@ -782,3 +782,67 @@ section {
     }
 
 }
+/* Align All Match Rows */
+
+.matches-container {
+    width: 100%;
+    max-width: 850px;
+    margin: 0 auto;
+}
+
+.match-row {
+    display: grid;
+    grid-template-columns: 150px 1fr 100px;
+    align-items: center;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.match-teams {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 35px minmax(0, 1fr);
+    align-items: center;
+    width: 100%;
+    gap: 8px;
+}
+
+.team {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    min-width: 0;
+}
+
+.team img {
+    width: 38px;
+    height: 38px;
+    object-fit: contain;
+    flex-shrink: 0;
+}
+
+.team span {
+    font-size: 13px;
+    text-align: center;
+}
+
+.match-status {
+    text-align: center;
+}
+
+@media (max-width: 600px) {
+
+    .match-row {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+
+    .match-teams {
+        grid-template-columns: minmax(0, 1fr) 30px minmax(0, 1fr);
+    }
+
+    .team span {
+        font-size: 11px;
+    }
+
+}
