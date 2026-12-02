@@ -1125,3 +1125,37 @@ padding-left: 12px;
     -webkit-text-stroke: 1.5px #f0e6c8;
     text-shadow: 0 3px 10px rgba(0, 0, 0, 0.7);
 }
+/* Squad Position Tabs */
+
+.squad-tabs {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 30px;
+}
+
+.squad-tab {
+    padding: 12px 22px;
+    background: transparent;
+    color: #d4af37;
+    border: 1px solid #d4af37;
+    border-radius: 5px;
+    font-size: 13px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+.squad-tab:hover,
+.squad-tab.active {
+    background: #d4af37;
+    color: #111;
+}
+
+@media (max-width: 500px) {
+    .squad-tab {
+        padding: 10px 14px;
+        font-size: 11px;
+    }
+}
