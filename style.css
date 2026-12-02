@@ -962,3 +962,60 @@ padding-left: 12px;
         font-size: 28px;
     }
 }
+/* FIX SQUAD CARDS */
+
+.squad-section {
+    position: relative;
+    display: block;
+    width: 100%;
+    overflow: hidden;
+    clear: both;
+    box-sizing: border-box;
+}
+
+.squad-section * {
+    box-sizing: border-box;
+}
+
+.players-container {
+    display: grid !important;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 20px;
+    align-items: start;
+}
+
+.player-card {
+    width: 100%;
+    max-width: 260px;
+    height: auto;
+    overflow: hidden;
+    margin: 0 auto;
+}
+
+.player-card img {
+    width: 100%;
+    height: 260px !important;
+    object-fit: cover;
+    object-position: center top;
+}
+
+.player-info {
+    min-height: 120px;
+    padding: 15px;
+}
+
+@media (max-width: 900px) {
+    .players-container {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 500px) {
+    .players-container {
+        grid-template-columns: 1fr;
+    }
+
+    .player-card {
+        max-width: 300px;
+    }
+}
