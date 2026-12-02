@@ -611,3 +611,138 @@ section {
 .match-card p {
     margin: 10px 0;
 }
+/* Modern Upcoming Matches */
+
+.upcoming-matches {
+    padding: 65px 20px;
+    background: #101010;
+    color: white;
+    text-align: center;
+}
+
+.matches-header {
+    margin-bottom: 35px;
+}
+
+.matches-label {
+    color: #d4af37;
+    font-size: 12px;
+    letter-spacing: 3px;
+}
+
+.matches-header h2 {
+    color: #d4af37;
+    font-size: 34px;
+    margin: 12px 0;
+}
+
+.matches-header p {
+    color: #aaa;
+    font-size: 15px;
+}
+
+.matches-container {
+    max-width: 850px;
+    margin: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.match-row {
+    display: grid;
+    grid-template-columns: 1fr 2fr 1fr;
+    align-items: center;
+    gap: 15px;
+    background: #1c1c1c;
+    border: 1px solid #333;
+    border-left: 3px solid #d4af37;
+    border-radius: 9px;
+    padding: 17px 20px;
+    text-align: center;
+    transition: 0.3s;
+}
+
+.match-row:hover {
+    border-color: #d4af37;
+    transform: translateY(-2px);
+    background: #252525;
+}
+
+.match-info {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    text-align: left;
+}
+
+.competition {
+    color: #d4af37;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.match-date {
+    color: #aaa;
+    font-size: 12px;
+}
+
+.match-teams {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.match-teams strong {
+    color: #d4af37;
+    font-size: 13px;
+}
+
+.match-status {
+    color: #d4af37;
+    font-size: 11px;
+    font-weight: bold;
+}
+
+.show-more-btn {
+    display: none;
+    margin: 25px auto 0;
+    padding: 13px 30px;
+    background: #d4af37;
+    color: #111;
+    border: none;
+    border-radius: 6px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.show-more-btn:hover {
+    background: white;
+}
+
+@media (max-width: 600px) {
+
+    .match-row {
+        grid-template-columns: 1fr;
+        gap: 12px;
+        padding: 18px 12px;
+    }
+
+    .match-info {
+        text-align: center;
+    }
+
+    .match-teams {
+        font-size: 13px;
+        flex-wrap: wrap;
+    }
+
+    .matches-header h2 {
+        font-size: 26px;
+    }
+
+}
