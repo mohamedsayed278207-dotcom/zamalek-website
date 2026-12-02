@@ -1250,3 +1250,68 @@ padding-left: 12px;
     background-position: center;
     background-color: #111;
 }
+/* Mobile Hamburger Menu */
+
+.navbar-top {
+    display: contents;
+}
+
+.menu-toggle {
+    display: none;
+}
+
+@media (max-width: 768px) {
+
+    .navbar {
+        display: block;
+        position: relative;
+        padding: 15px 20px;
+    }
+
+    .navbar-top {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    .menu-toggle {
+        display: block;
+        background: none;
+        border: none;
+        color: white;
+        font-size: 30px;
+        cursor: pointer;
+    }
+
+    .navbar ul.nav-links {
+        position: fixed;
+        top: 0;
+        right: -280px;
+        width: 270px;
+        height: 100vh;
+        background: #b90000;
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        justify-content: flex-start;
+        padding: 80px 25px 30px;
+        gap: 25px;
+        z-index: 9999;
+        transition: right 0.3s ease;
+        overflow-y: auto;
+    }
+
+    .navbar ul.nav-links.active {
+        right: 0;
+    }
+
+    .navbar ul.nav-links li {
+        list-style: none;
+    }
+
+    .navbar ul.nav-links a {
+        color: white;
+        text-decoration: none;
+        font-size: 18px;
+    }
+}
