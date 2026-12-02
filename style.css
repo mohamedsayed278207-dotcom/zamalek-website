@@ -846,3 +846,47 @@ section {
     }
 
 }
+```css
+/* =========================
+   FIRST TEAM SQUAD
+========================= */
+
+.squad-section {
+    background: #111;
+    padding: 70px 25px;
+    color: white;
+}
+
+.squad-header {
+    text-align: center;
+    margin-bottom: 55px;
+}
+
+.squad-header span {
+    color: #d4af37;
+    font-size: 13px;
+    letter-spacing: 4px;
+    font-weight: bold;
+}
+
+.squad-header h2 {
+    font-size: 36px;
+    margin: 12px 0;
+    color: white;
+}
+
+.squad-header p {
+    color: #aaa;
+    font-size: 15px;
+}
+
+.squad-category {
+    max-width: 1200px;
+    margin: auto;
+}
+
+.squad-category h3 {
+    color: #d4af37;
+    font-size: 23px;
+    margin-bottom: 25px;
+    border-left: 4
