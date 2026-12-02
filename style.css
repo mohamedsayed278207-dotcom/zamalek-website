@@ -1242,3 +1242,11 @@ padding-left: 12px;
         padding: 25px 15px;
     }
 }
+/* Show Full Rivalry Images */
+
+.rivalries .image-card {
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+    background-color: #111;
+}
