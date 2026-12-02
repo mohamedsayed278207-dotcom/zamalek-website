@@ -214,17 +214,22 @@
    
     
 <!-- Upcoming Matches -->
+<!-- Upcoming Matches -->
 <section class="upcoming-matches" id="upcoming-matches">
 
-    <h2>UPCOMING MATCHES</h2>
-
-    <p class="section-description">
-        Zamalek's Next Battles
-    </p>
+    <div class="matches-header">
+        <span class="matches-label">FIXTURES & RESULTS</span>
+        <h2>UPCOMING MATCHES</h2>
+        <p>Zamalek's Road Ahead</p>
+    </div>
 
     <div class="matches-container" id="matches-container">
         <p>Loading matches...</p>
     </div>
+
+    <button id="show-more-matches" class="show-more-btn" type="button">
+        SHOW ALL MATCHES
+    </button>
 
 </section>
 
@@ -428,6 +433,10 @@
 document.addEventListener('DOMContentLoaded', function () {
 
     const container = document.getElementById('matches-container');
+    const showMoreBtn = document.getElementById('show-more-matches');
+
+    let allMatches = [];
+    let showingAll = false;
 
     fetch('./matches.json')
         .then(response => {
@@ -438,25 +447,73 @@ document.addEventListener('DOMContentLoaded', function () {
         })
         .then(data => {
 
-            if (!data.matches || data.matches.length === 0) {
-                container.innerHTML = '<p>No upcoming matches.</p>';
-                return;
-            }
+            allMatches = data.matches || [];
 
-            container.innerHTML = data.matches.map(match => `
-                <div class="match-card">
-                    <h3>${match.competition}</h3>
-                    <p>${match.home} vs ${match.away}</p>
-                    <p>📅 ${match.date}</p>
-                    <p>⏰ ${match.time}</p>
-                </div>
-            `).join('');
+            allMatches.sort((a, b) =>
+                new Date(a.date) - new Date(b.date)
+            );
+
+            displayMatches();
 
         })
         .catch(error => {
             container.innerHTML = '<p>Error loading matches.</p>';
             console.error(error);
         });
+
+    function displayMatches() {
+
+        const matchesToShow = showingAll
+            ? allMatches
+            : allMatches.slice(0, 5);
+
+        container.innerHTML = matchesToShow.map(match => {
+
+            const date = new Date(match.date + 'T00:00:00');
+
+            const formattedDate = date.toLocaleDateString('en-GB', {
+                day: '2-digit',
+                month: 'short',
+                year: 'numeric'
+            });
+
+            return `
+                <div class="match-row">
+
+                    <div class="match-info">
+                        <span class="competition">
+                            ${match.competition}
+                        </span>
+
+                        <span class="match-date">
+                            ${formattedDate} | ${match.time}
+                        </span>
+                    </div>
+
+                    <div class="match-teams">
+                        <span>${match.home}</span>
+                        <strong>VS</strong>
+                        <span>${match.away}</span>
+                    </div>
+
+                    <span class="match-status">UPCOMING</span>
+
+                </div>
+            `;
+
+        }).join('');
+
+        showMoreBtn.style.display =
+            allMatches.length > 5 ? 'block' : 'none';
+
+        showMoreBtn.textContent =
+            showingAll ? 'SHOW LESS' : 'SHOW ALL MATCHES';
+    }
+
+    showMoreBtn.addEventListener('click', function () {
+        showingAll = !showingAll;
+        displayMatches();
+    });
 
 });
 </script>
