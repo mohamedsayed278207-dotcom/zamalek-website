@@ -47,6 +47,102 @@
       "home": "Zamalek",
       "away": "Pyramids FC",
       "status": "upcoming"
+    },
+    {
+      "date": "2027-01-04",
+      "time": "20:00",
+      "competition": "Egyptian Premier League",
+      "home": "Zamalek",
+      "away": "Wadi Degla",
+      "status": "upcoming"
+    },
+    {
+      "date": "2027-01-09",
+      "time": "18:00",
+      "competition": "CAF Champions League",
+      "home": "Young Africans",
+      "away": "Zamalek",
+      "status": "upcoming"
+    },
+    {
+      "date": "2027-01-10",
+      "time": "17:00",
+      "competition": "Egyptian Premier League",
+      "home": "Zamalek",
+      "away": "ENPPI",
+      "status": "upcoming"
+    },
+    {
+      "date": "2027-01-12",
+      "time": "20:00",
+      "competition": "Egyptian Premier League",
+      "home": "Zamalek",
+      "away": "Al Ittihad Alexandria",
+      "status": "upcoming"
+    },
+    {
+      "date": "2027-01-16",
+      "time": "18:00",
+      "competition": "CAF Champions League",
+      "home": "Club Africain",
+      "away": "Zamalek",
+      "status": "upcoming"
+    },
+    {
+      "date": "2027-01-19",
+      "time": "21:30",
+      "competition": "Egypt Capital Cup",
+      "home": "Tala'ea El Gaish",
+      "away": "Zamalek",
+      "status": "upcoming"
+    },
+    {
+      "date": "2027-01-23",
+      "time": "18:00",
+      "competition": "CAF Champions League",
+      "home": "Zamalek",
+      "away": "MC Alger",
+      "status": "upcoming"
+    },
+    {
+      "date": "2027-01-27",
+      "time": "20:00",
+      "competition": "Egyptian Premier League",
+      "home": "ZED FC",
+      "away": "Zamalek",
+      "status": "upcoming"
+    },
+    {
+      "date": "2027-01-31",
+      "time": "17:00",
+      "competition": "Egyptian Premier League",
+      "home": "Zamalek",
+      "away": "Modern Sport",
+      "status": "upcoming"
+    },
+    {
+      "date": "2027-02-05",
+      "time": "20:00",
+      "competition": "Egyptian Premier League",
+      "home": "Ceramica Cleopatra",
+      "away": "Zamalek",
+      "status": "upcoming"
+    },
+    {
+      "date": "2027-02-11",
+      "time": "21:30",
+      "competition": "Egyptian Premier League",
+      "home": "Zamalek",
+      "away": "ENPPI",
+      "status": "upcoming"
+    },
+    {
+      "date": "2027-02-18",
+      "time": "21:30",
+      "competition": "Egyptian Premier League",
+      "home": "El Qanah",
+      "away": "Zamalek",
+      "status": "upcoming"
     }
   ]
 }
