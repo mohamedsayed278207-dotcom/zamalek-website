@@ -746,3 +746,39 @@ section {
     }
 
 }
+/* Team Logos */
+
+.team {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    min-width: 0;
+}
+
+.team img {
+    width: 42px;
+    height: 42px;
+    object-fit: contain;
+    flex-shrink: 0;
+    display: block;
+}
+
+.team span {
+    color: white;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+@media (max-width: 600px) {
+
+    .team img {
+        width: 32px;
+        height: 32px;
+    }
+
+    .team span {
+        font-size: 12px;
+    }
+
+}
