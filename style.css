@@ -1159,3 +1159,86 @@ padding-left: 12px;
         font-size: 11px;
     }
 }
+/* Shikabala Legend Card */
+
+.shikabala-card {
+    position: relative;
+    display: flex;
+    align-items: center;
+    max-width: 850px;
+    min-height: 300px;
+    margin: 65px auto 10px;
+    background: linear-gradient(120deg, #24200f, #111);
+    border: 2px solid #d4af37;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 0 25px rgba(212, 175, 55, 0.2);
+    transition: 0.4s ease;
+}
+
+.shikabala-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 0 35px rgba(212, 175, 55, 0.4);
+}
+
+.shikabala-card img {
+    width: 40%;
+    height: 300px;
+    object-fit: cover;
+    object-position: center top;
+}
+
+.shikabala-info {
+    position: relative;
+    flex: 1;
+    padding: 30px;
+    text-align: center;
+}
+
+.legend-badge {
+    display: inline-block;
+    color: #111;
+    background: #d4af37;
+    padding: 8px 15px;
+    border-radius: 4px;
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+.shikabala-number {
+    display: block;
+    color: #d4af37;
+    font-size: 75px;
+    font-weight: 900;
+    -webkit-text-stroke: 1px #f0e6c8;
+    margin: 8px 0;
+}
+
+.shikabala-info h2 {
+    color: #fff;
+    font-size: 35px;
+    letter-spacing: 3px;
+    margin: 5px 0 12px;
+}
+
+.shikabala-info p {
+    color: #d4af37;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+@media (max-width: 600px) {
+    .shikabala-card {
+        flex-direction: column;
+    }
+
+    .shikabala-card img {
+        width: 100%;
+        height: 280px;
+    }
+
+    .shikabala-info {
+        padding: 25px 15px;
+    }
+}
