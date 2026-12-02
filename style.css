@@ -1114,3 +1114,8 @@ padding-left: 12px;
         max-width: 300px;
     }
 }
+.player-info .player-number {
+    color: #d4af37 !important;
+    -webkit-text-fill-color: #d4af37 !important;
+    opacity: 1;
+}
