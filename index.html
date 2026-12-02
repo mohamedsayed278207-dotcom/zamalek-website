@@ -737,5 +737,56 @@ document.addEventListener('DOMContentLoaded', function () {
 
 });
 </script>
+    <script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    const tabs = document.querySelectorAll(".squad-tab");
+
+    const sections = {
+        squad: document.querySelector("#squad .squad-category"),
+        defenders: document.querySelector("#defenders"),
+        midfielders: document.querySelector("#midfielders"),
+        forwards: document.querySelector("#forwards")
+    };
+
+    // Hide all sections except goalkeepers
+    Object.keys(sections).forEach(function (key) {
+        if (key !== "squad" && sections[key]) {
+            sections[key].style.display = "none";
+        }
+    });
+
+    tabs.forEach(function (tab) {
+        tab.addEventListener("click", function () {
+
+            const target = this.dataset.target;
+
+            // Hide all players sections
+            if (sections.squad) {
+                sections.squad.style.display = "none";
+            }
+
+            ["defenders", "midfielders", "forwards"].forEach(function (key) {
+                if (sections[key]) {
+                    sections[key].style.display = "none";
+                }
+            });
+
+            // Show selected position
+            if (sections[target]) {
+                sections[target].style.display = "block";
+            }
+
+            // Update active button
+            tabs.forEach(function (button) {
+                button.classList.remove("active");
+            });
+
+            this.classList.add("active");
+        });
+    });
+
+});
+</script>
 </body>
 </html>
