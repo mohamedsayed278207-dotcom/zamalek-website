@@ -438,11 +438,37 @@ document.addEventListener('DOMContentLoaded', function () {
     let allMatches = [];
     let showingAll = false;
 
+    // Club logos
+    function getLogo(team) {
+
+        const logos = {
+            "Zamalek": "zamalek.png",
+            "MC Alger": "mc-alger.png",
+            "Al Masry": "al-masry.png",
+            "Smouha": "smouha.png",
+            "Young Africans": "young-africans.png",
+            "Tala'ea El Gaish": "talaea-el-gaish.png",
+            "Pyramids FC": "pyramids.png",
+            "Wadi Degla": "wadi-degla.png",
+            "ENPPI": "enppi.png",
+            "Al Ittihad Alexandria": "ittihad-alexandria.png",
+            "Club Africain": "club-africain.png",
+            "ZED FC": "zed.png",
+            "Modern Sport": "modern-sport.png",
+            "Ceramica Cleopatra": "ceramica.png",
+            "El Qanah": "el-qanah.png"
+        };
+
+        return logos[team] || "";
+    }
+
+    // Load matches
     fetch('./matches.json')
         .then(response => {
             if (!response.ok) {
                 throw new Error('Matches file not found');
             }
+
             return response.json();
         })
         .then(data => {
@@ -461,6 +487,7 @@ document.addEventListener('DOMContentLoaded', function () {
             console.error(error);
         });
 
+    // Display matches
     function displayMatches() {
 
         const matchesToShow = showingAll
@@ -477,6 +504,9 @@ document.addEventListener('DOMContentLoaded', function () {
                 year: 'numeric'
             });
 
+            const homeLogo = getLogo(match.home);
+            const awayLogo = getLogo(match.away);
+
             return `
                 <div class="match-row">
 
@@ -491,9 +521,29 @@ document.addEventListener('DOMContentLoaded', function () {
                     </div>
 
                     <div class="match-teams">
-                        <span>${match.home}</span>
+
+                        <div class="team">
+                            ${homeLogo ? `
+                                <img src="./images/${homeLogo}"
+                                     alt="${match.home}"
+                                     onerror="this.style.display='none'">
+                            ` : ''}
+
+                            <span>${match.home}</span>
+                        </div>
+
                         <strong>VS</strong>
-                        <span>${match.away}</span>
+
+                        <div class="team">
+                            ${awayLogo ? `
+                                <img src="./images/${awayLogo}"
+                                     alt="${match.away}"
+                                     onerror="this.style.display='none'">
+                            ` : ''}
+
+                            <span>${match.away}</span>
+                        </div>
+
                     </div>
 
                     <span class="match-status">UPCOMING</span>
@@ -510,6 +560,7 @@ document.addEventListener('DOMContentLoaded', function () {
             showingAll ? 'SHOW LESS' : 'SHOW ALL MATCHES';
     }
 
+    // Show more / show less
     showMoreBtn.addEventListener('click', function () {
         showingAll = !showingAll;
         displayMatches();
